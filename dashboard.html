@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f4ef">
+  <title>Geopolitics Daily Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2925;
+      --muted: #66736c;
+      --paper: #f1f4ef;
+      --white: #fcfdfb;
+      --line: #d7dfd8;
+      --green: #2e765e;
+      --green-dark: #205843;
+      --coral: #c95740;
+      --gold: #c58a38;
+      --shadow: 0 14px 36px rgba(27, 44, 35, .065);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(120deg, rgba(255,255,255,.52), transparent 42%),
+        repeating-linear-gradient(0deg, transparent 0 39px, rgba(73,98,80,.035) 39px 40px),
+        var(--paper);
+      font-family: "DM Sans", "Segoe UI", sans-serif;
+    }
+    button { font: inherit; }
+    .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 21px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 35px;
+      height: 35px;
+      border: 1px solid var(--green);
+      color: var(--green-dark);
+      font: 600 17px/1 "Newsreader", Georgia, serif;
+      transform: rotate(-3deg);
+    }
+    .brand-name { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .edition { color: var(--muted); font-size: 12px; }
+    main { padding: 36px 0 56px; }
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 28px;
+      margin-bottom: 25px;
+    }
+    .kicker { margin: 0 0 9px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font: 500 42px/1.05 "Newsreader", Georgia, serif;
+      letter-spacing: 0;
+    }
+    .intro-note { max-width: 240px; margin: 0 0 3px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      background: rgba(252,253,251,.7);
+      margin-bottom: 17px;
+    }
+    .periods { display: inline-flex; gap: 3px; padding: 3px; background: #e8eee8; }
+    .period {
+      border: 0;
+      padding: 8px 13px;
+      color: #52635a;
+      background: transparent;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .period[aria-pressed="true"] { color: white; background: var(--green-dark); }
+    .toolbar-right { display: flex; align-items: center; gap: 14px; }
+    #status { color: var(--muted); font-size: 12px; }
+    .refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      color: var(--ink);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .refresh:hover { border-color: var(--green); color: var(--green-dark); }
+    .refresh:disabled { opacity: .6; cursor: wait; }
+    .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .topic-card {
+      position: relative;
+      min-width: 0;
+      padding: 21px 22px 18px;
+      border: 1px solid var(--line);
+      border-top: 3px solid transparent;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      animation: rise .38s both;
+    }
+    .topic-card:first-child { grid-column: 1 / -1; border-top-color: var(--coral); padding: 24px 25px 20px; }
+    .topic-card:nth-child(2) { border-top-color: var(--green); }
+    .topic-card:nth-child(3) { border-top-color: var(--gold); }
+    .topic-card:nth-child(4) { border-top-color: #64889a; }
+    .topic-card:nth-child(5) { border-top-color: #9c6a4e; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
+    .rank { color: var(--coral); font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+    .coverage { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; font-weight: 600; }
+    .coverage::before { width: 42px; height: 4px; background: linear-gradient(to right, var(--green) 0 var(--coverage), #e3e9e3 var(--coverage) 100%); content: ""; }
+    .topic-title { margin: 0; font: 500 22px/1.18 "Newsreader", Georgia, serif; letter-spacing: 0; }
+    .topic-card:first-child .topic-title { max-width: 850px; font-size: 30px; }
+    .summary, .why { max-width: 780px; color: #4f5d55; font-size: 13px; line-height: 1.55; }
+    .summary { margin: 11px 0 0; }
+    .why { margin: 9px 0 0; padding-left: 11px; border-left: 2px solid #e8b3a5; }
+    .source-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 16px; }
+    .source-link {
+      display: inline-flex;
+      max-width: 100%;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border: 1px solid #e2e8e2;
+      color: var(--green-dark);
+      background: #f5f8f4;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .source-link:hover { border-color: var(--green); text-decoration: underline; }
+    .source-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 15px; padding-top: 11px; border-top: 1px solid #e9ede9; color: #7b867f; font-size: 10px; }
+    .notice { margin: 14px 0 0; color: #795a29; font-size: 12px; line-height: 1.5; }
+    .empty { grid-column: 1 / -1; padding: 38px; border: 1px dashed #b9c6bb; color: var(--muted); text-align: center; }
+    .skeleton { min-height: 185px; background: linear-gradient(100deg, #e5ebe5 25%, #f5f7f4 42%, #e5ebe5 62%); background-size: 220% 100%; animation: shimmer 1.3s infinite; }
+    footer { display: flex; justify-content: space-between; gap: 14px; margin-top: 22px; color: var(--muted); font-size: 11px; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shimmer { to { background-position-x: -220%; } }
+    @media (max-width: 700px) {
+      .shell { width: min(100% - 28px, 560px); }
+      main { padding-top: 26px; }
+      .intro { display: block; }
+      h1 { font-size: 35px; }
+      .intro-note { margin-top: 12px; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .toolbar-right { width: 100%; justify-content: space-between; }
+      .period { padding: 8px 11px; }
+      .topic-grid { grid-template-columns: 1fr; }
+      .topic-card:first-child { grid-column: auto; padding: 21px 20px 18px; }
+      .topic-card:first-child .topic-title { font-size: 25px; }
+      .topic-title { font-size: 21px; }
+      .edition { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">W</div><div class="brand-name">World Brief</div></div>
+      <div class="edition" id="edition">Daily geopolitical briefing</div>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="kicker">Global affairs / daily edition</p>
+          <h1 id="page-title">The world, in five stories.</h1>
+        </div>
+        <p class="intro-note">A ranked snapshot of developing events, with reporting linked at the source.</p>
+      </section>
+      <section class="toolbar" aria-label="Brief controls">
+        <div class="periods" role="group" aria-label="Time period">
+          <button class="period" data-hours="24" aria-pressed="true">24 hours</button>
+          <button class="period" data-hours="72" aria-pressed="false">3 days</button>
+          <button class="period" data-hours="168" aria-pressed="false">7 days</button>
+        </div>
+        <div class="toolbar-right">
+          <span id="status" role="status" aria-live="polite">Ready</span>
+          <button class="refresh" id="refresh" type="button" title="Refresh stories">Refresh</button>
+        </div>
+      </section>
+      <section class="topic-grid" id="topics" aria-label="Top five geopolitical topics">
+        <div class="skeleton" aria-hidden="true"></div>
+        <div class="skeleton" aria-hidden="true"></div>
+        <div class="skeleton" aria-hidden="true"></div>
+        <div class="skeleton" aria-hidden="true"></div>
+        <div class="skeleton" aria-hidden="true"></div>
+      </section>
+      <p class="notice" id="notice" hidden></p>
+      <footer><span>Ranked by recency and publisher coverage</span><span id="updated"></span></footer>
+    </main>
+  </div>
+  <template id="topic-template">
+    <article class="topic-card">
+      <div class="card-head"><span class="rank"></span><span class="coverage"></span></div>
+      <h2 class="topic-title"></h2>
+      <p class="summary"></p>
+      <p class="why"></p>
+      <div class="source-row" aria-label="Sources"></div>
+      <div class="card-foot"><span class="published"></span><span class="outlet-count"></span></div>
+    </article>
+  </template>
+  <script>
+    const topicsRoot = document.querySelector("#topics");
+    const notice = document.querySelector("#notice");
+    const status = document.querySelector("#status");
+    const refreshButton = document.querySelector("#refresh");
+    const template = document.querySelector("#topic-template");
+    const periodButtons = [...document.querySelectorAll(".period")];
+    const validPeriods = [24, 72, 168];
+    const params = new URLSearchParams(location.search);
+    let selectedHours = Number(params.get("hours"));
+    if (!validPeriods.includes(selectedHours)) selectedHours = 24;
+
+    function setPeriod(hours) {
+      selectedHours = hours;
+      periodButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(Number(button.dataset.hours) === hours));
+      });
+      history.replaceState(null, "", `/?hours=${hours}`);
+      loadTopics();
+    }
+
+    function safeSourceUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" ? url.href : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function addTopic(topic, index) {
+      const card = template.content.firstElementChild.cloneNode(true);
+      card.style.animationDelay = `${Math.min(index * 55, 220)}ms`;
+      card.querySelector(".rank").textContent = `TOPIC 0${index + 1}`;
+      const coverage = card.querySelector(".coverage");
+      coverage.textContent = `${topic.coverage} publisher${topic.coverage === 1 ? "" : "s"}`;
+      coverage.style.setProperty("--coverage", `${Math.min(topic.coverage, 8) / 8 * 100}%`);
+      card.querySelector(".topic-title").textContent = topic.title;
+      const summary = card.querySelector(".summary");
+      const summaryText = (topic.summary || "").trim();
+      if (summaryText && !summaryText.toLocaleLowerCase().includes(topic.title.toLocaleLowerCase())) {
+        summary.textContent = summaryText;
+      } else {
+        summary.remove();
+      }
+      const why = card.querySelector(".why");
+      if (topic.why_it_matters) why.textContent = `Why it matters: ${topic.why_it_matters}`;
+      else why.remove();
+      const sourceRow = card.querySelector(".source-row");
+      const uniqueSources = new Set();
+      for (const source of topic.sources || []) {
+        const href = safeSourceUrl(source.url);
+        if (!href || uniqueSources.has(source.name)) continue;
+        uniqueSources.add(source.name);
+        const link = document.createElement("a");
+        link.className = "source-link";
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        const label = document.createElement("span");
+        label.textContent = source.name;
+        link.append(label, document.createTextNode(" ↗"));
+        sourceRow.append(link);
+      }
+      if (!sourceRow.childElementCount) sourceRow.remove();
+      card.querySelector(".published").textContent = topic.published
+        ? new Date(topic.published).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+        : "Publication time unavailable";
+      card.querySelector(".outlet-count").textContent = `${uniqueSources.size} linked`;
+      topicsRoot.append(card);
+    }
+
+    async function loadTopics() {
+      refreshButton.disabled = true;
+      status.textContent = "Fetching current coverage…";
+      notice.hidden = true;
+      topicsRoot.replaceChildren(...Array.from({ length: 5 }, () => {
+        const skeleton = document.createElement("div");
+        skeleton.className = "skeleton";
+        skeleton.setAttribute("aria-hidden", "true");
+        return skeleton;
+      }));
+      try {
+        const response = await fetch(`/api/topics?hours=${selectedHours}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Request failed (${response.status})`);
+        const result = await response.json();
+        topicsRoot.replaceChildren();
+        result.topics.slice(0, 5).forEach(addTopic);
+        if (!result.topics.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "No recent topics returned. Try another time period or refresh.";
+          topicsRoot.append(empty);
+        }
+        if (result.errors.length) {
+          notice.textContent = result.errors.join(" · ");
+          notice.hidden = false;
+        }
+        const periodLabel = selectedHours === 24 ? "24 hours" : selectedHours === 72 ? "3 days" : "7 days";
+        status.textContent = `${result.topics.length} topics · ${periodLabel}`;
+        document.querySelector("#updated").textContent = `Updated ${new Date(result.generated_at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+      } catch (error) {
+        topicsRoot.replaceChildren();
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = `Could not load the briefing: ${error.message}`;
+        topicsRoot.append(empty);
+        status.textContent = "Unavailable";
+      } finally {
+        refreshButton.disabled = false;
+      }
+    }
+
+    periodButtons.forEach((button) => button.addEventListener("click", () => setPeriod(Number(button.dataset.hours))));
+    refreshButton.addEventListener("click", loadTopics);
+    periodButtons.forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.hours) === selectedHours)));
+    loadTopics();
+  </script>
+</body>
+</html>
